@@ -1,0 +1,1679 @@
+:root {
+    --bg-color: #050508;
+    --cyan: #00ffb7;
+    --pink: #ff0048;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* Vintage Grain Overlay */
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png');
+}
+
+#3d-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+
+/* Glassmorphism Components */
+.glass-nav {
+    background: rgba(5, 5, 8, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 243, 255, 0.15);
+    border-color: rgba(0, 243, 255, 0.4);
+}
+
+/* Typography & Colors */
+.text-cyan { color: var(--cyan); }
+.text-pink { color: var(--pink); }
+
+.section-title {
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 80px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Added the glow shadow here cleanly */
+    text-shadow: 0px 4px 20px rgba(0, 0, 0, 0.8), 0px 0px 40px rgba(0, 243, 255, 0.4);
+}
+
+/* Typing Effect Customization */
+.typing-container {
+    height: 40px;
+    display: flex;
+    justify-content: center; /* Ensures typing stays centered */
+}
+
+#typing {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #e4e4e7;
+    text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9); /* Added text shadow cleanly */
+}
+
+.cursor {
+    border-right: 2px solid var(--cyan);
+    animation: blink 0.8s infinite ease-in-out;
+}
+
+@keyframes blink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: var(--cyan); }
+}
+
+/* Custom Buttons */
+.btn-custom {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-custom:hover {
+    background: var(--cyan);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+}
+
+/* Custom Progress Bars */
+.custom-progress {
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bg-cyan { background-color: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.bg-pink { background-color: var(--pink); box-shadow: 0 0 10px var(--pink); }
+
+/* Scroll Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+
+/* 2. Desktop Layout: Move text to the RIGHT to leave the LEFT side for the Rose */
+@media (min-width: 768px) {
+    .hero .container {
+        text-align: right !important;
+        margin-right: 10%;
+        margin-left: auto;
+        max-width: 50%; 
+    }
+    
+    .hero {
+        justify-content: flex-end;
+    }
+    
+    /* Align the typing effect to the right */
+    .typing-container {
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+
+/* --- FORCE TEXT BACK TO CENTER --- */
+.hero .container {
+    text-align: center !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    font-style: italic;
+}
+
+.hero {
+    justify-content: center !important;
+}
+
+.typing-container {
+    display: flex !important;
+    justify-content: center !important;
+}
+
+/* --- MECHANICAL THEME SWITCH UI (Top Right Corner) --- */
+.theme-switch-wrapper {
+    position: fixed;
+    top: 25px;
+    right: 35px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mode-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px var(--cyan);
+    transition: color 0.4s;
+}
+
+.mechanical-switch {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.mechanical-switch input {
+    display: none;
+}
+
+/* The Square Plate */
+.switch-plate {
+    width: 60px;
+    height: 80px;
+    background: #111;
+    border: 2px solid var(--cyan);
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 4px 4px 0px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+/* The 4 Corner Screws */
+.screw {
+    width: 8px; height: 8px;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    border: 1px solid #000;
+}
+.screw::after { 
+    content: ''; position: absolute;
+    width: 6px; height: 1.5px;
+    background: #000;
+    top: 3px; left: 0px;
+}
+.top-left { top: 6px; left: 6px; transform: rotate(45deg); }
+.top-right { top: 6px; right: 6px; transform: rotate(-20deg); }
+.bottom-left { bottom: 6px; left: 6px; transform: rotate(15deg); }
+.bottom-right { bottom: 6px; right: 6px; transform: rotate(60deg); }
+
+/* ON / OFF Text inside the plate */
+.label-on, .label-off {
+    font-size: 10px;
+    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    transition: color 0.4s;
+}
+.label-on { margin-bottom: 6px; }
+.label-off { margin-top: 6px; }
+
+/* The 3D Toggle Base */
+.toggle-base {
+    width: 20px;
+    height: 30px;
+    background: #000;
+    border-radius: 3px;
+    position: relative;
+    perspective: 150px; /* Crucial for the 3D popping effect */
+    box-shadow: inset 0 2px 5px rgba(0,0,0,1);
+}
+
+/* The Flipping Button */
+.toggle-button {
+    width: 16px;
+    height: 22px;
+    background: linear-gradient(to bottom, #ddd, #888);
+    border-radius: 2px;
+    position: absolute;
+    left: 2px;
+    top: 4px;
+    transform-origin: center;
+    transform: rotateX(-45deg); /* Pointing DOWN (OFF) by default */
+    box-shadow: 0 5px 3px rgba(0,0,0,0.6);
+    transition: transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.15s;
+}
+
+/* --- LIGHT MODE STATE (When Switch is Clicked) --- */
+input:checked ~ .switch-plate {
+    background: #f4f4f8;
+    border-color: var(--pink);
+    box-shadow: 4px 4px 0px rgba(255, 0, 255, 0.2), inset 0 0 10px rgba(255,255,255,0.8);
+}
+
+input:checked ~ .switch-plate .toggle-base .toggle-button {
+    transform: rotateX(45deg); /* Snaps UP (ON) */
+    box-shadow: 0 -5px 3px rgba(0,0,0,0.3);
+    background: linear-gradient(to top, #fff, #aaa);
+}
+
+input:checked ~ .switch-plate .label-on,
+input:checked ~ .switch-plate .label-off { color: var(--pink); }
+
+input:checked ~ .switch-plate .screw { background: #ccc; border-color: #999; }
+input:checked ~ .switch-plate .screw::after { background: #777; }
+
+
+/* --- LIGHT MODE VARIABLES & OVERRIDES --- */
+body.light-mode {
+    --bg-color: #f4f4f8; 
+    --glass-bg: rgba(255, 255, 255, 0.6); 
+    --glass-border: rgba(0, 0, 0, 0.1); 
+    color: #050508; 
+}
+
+/* Adjusting text for light mode */
+body.light-mode .mode-text { color: var(--pink); text-shadow: none; }
+body.light-mode .text-cyan { color: #007bb5; } 
+body.light-mode .text-pink { color: #d6006c; } 
+body.light-mode #typing { color: #333; text-shadow: none; }
+body.light-mode .navbar-brand { color: #050508; text-shadow: none; }
+body.light-mode .hero h1 { color: #1a1a24; text-shadow: 0 0 15px rgba(230, 0, 57, 0.2); }
+body.light-mode .btn-custom { color: #007bb5; border-color: #007bb5; }
+body.light-mode .btn-custom:hover { color: #fff; background-color: #007bb5; box-shadow: 0 0 15px rgba(0, 123, 181, 0.4); }
+
+/* --- MECHANICAL THEME SWITCH UI (Top Right Corner) --- */
+.theme-switch-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(0.65); /* <-- This shrinks the entire switch by 35% */
+    transform-origin: top right; /* Keeps it perfectly anchored in the corner */
+}
+
+/* --- ADVANCED CYBER SCROLLBAR --- */
+::-webkit-scrollbar {
+    width: 14px; /* Slightly wider to accommodate the floating effect */
+    background-color: var(--bg-color);
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+    /* Cyan to Pink Gradient */
+    background: linear-gradient(180deg, var(--cyan) 0%, var(--pink) 100%);
+    /* Creates the floating "pill" look by making the border transparent */
+    border: 4px solid transparent; 
+    background-clip: padding-box; 
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    /* Gets brighter and slightly thicker when you hover over it */
+    background: linear-gradient(180deg, #00ffff 0%, #ff33ff 100%);
+    border: 3px solid transparent; 
+    background-clip: padding-box;
+}
+
+/* Light mode overrides for the track */
+body.light-mode ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- SCROLL PROGRESS LINE --- */
+.scroll-progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px; /* Thickness of the line */
+    background: transparent;
+    z-index: 10005; /* Keeps it above everything */
+}
+
+.scroll-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    width: 0%; /* Starts at 0, JavaScript will change this */
+    box-shadow: 0 0 10px var(--cyan), 0 0 20px var(--pink);
+    border-radius: 0 2px 2px 0;
+}
+
+/* --- ADVANCED MAGNETIC CURSOR --- */
+body {
+    cursor: none; /* Hides the default mouse */
+}
+
+.advanced-cursor {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 24px; 
+    height: 24px;
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    pointer-events: none; /* Lets you click through it */
+    z-index: 10000;
+    mix-blend-mode: difference; /* Creates the X-Ray color inversion effect */
+    transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                height 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                background-color 0.3s ease, 
+                border-color 0.3s ease;
+    transform: translate(-50%, -50%); /* Centers it on the mouse */
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+}
+
+/* When hovering over buttons or links */
+.advanced-cursor.hovered {
+    width: 60px; 
+    height: 60px;
+    background-color: var(--pink); /* Turns solid pink */
+    border-color: transparent;
+    box-shadow: 0 0 30px var(--pink);
+}
+
+/* Hide on mobile devices since they use touch screens */
+@media (max-width: 768px) {
+    .advanced-cursor { display: none; }
+    body { cursor: auto; }
+}
+
+/* --- CINEMATIC LOADING SCREEN UI --- */
+#loader-wrapper {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100vw; height: 100vh;
+    background-color: #050508; /* Deep void background */
+    z-index: 99999; /* Stays above absolutely everything */
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+}
+
+/* This class gets added by JS to hide the screen */
+#loader-wrapper.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    display: flex; flex-direction: column; align-items: center;
+}
+
+.glitch-text {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    font-size: 20px; 
+    font-weight: 800;
+    letter-spacing: 6px; 
+    margin-bottom: 25px;
+    animation: glitch 1.5s infinite;
+}
+
+.loading-bar-container {
+    width: 250px; height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative; overflow: hidden;
+}
+
+.loading-bar {
+    position: absolute; top: 0; left: 0; height: 100%;
+    background: var(--pink);
+    width: 0%;
+    box-shadow: 0 0 15px var(--pink);
+    /* The bar takes exactly 2 seconds to fill */
+    animation: loadProgress 2s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+}
+
+@keyframes loadProgress {
+    0% { width: 0%; }
+    40% { width: 60%; }
+    80% { width: 80%; }
+    100% { width: 100%; }
+}
+
+@keyframes glitch {
+    0%, 100% { text-shadow: 0 0 10px var(--cyan); transform: translate(0); }
+    15% { text-shadow: -3px 0 var(--pink), 3px 0 var(--cyan); transform: translate(-2px, 1px); }
+    30% { text-shadow: 3px 0 var(--pink), -3px 0 var(--cyan); transform: translate(2px, -1px); }
+    45% { text-shadow: 0 0 10px var(--cyan); transform: translate(0); }
+}
+
+/* --- SLEEK NAVBAR OVERRIDES --- */
+.glass-nav {
+    background: rgba(5, 5, 8, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 0px 10px !important; /* Forces the bar to be thin */
+    height: 60px; /* Locks the height so it cannot stretch */
+}
+
+/* Push brand perfectly to center vertically */
+.navbar-brand {
+    line-height: 60px; 
+    padding: 0;
+}
+
+/* --- MECHANICAL THEME SWITCH UI (Perfectly Centered Inside Slim Navbar) --- */
+.theme-switch-wrapper {
+    position: absolute; 
+    right: 30px; /* Pushes it to the far right edge */
+    top: 80%;
+    /* This perfectly centers it vertically and shrinks it by 50% */
+    transform: translateY(-50%) scale(0.5); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    z-index: 1000;
+}
+
+/* NEW: Flips the card ONLY when the 'is-flipped' class is added by clicking */
+.hero-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+/* Make it clear that the whole card is clickable */
+.hero-card-scene {
+    cursor: pointer; }
+    /* NEW: Flips the card ONLY when the 'is-flipped' class is added by clicking */
+
+/* Make it clear that the whole card is clickable */
+.hero-card-scene {
+    cursor: pointer; 
+}
+
+/* --- 3D FLIPPING HERO CARD UI --- */
+.hero-card-scene {
+    perspective: 1200px; /* Gives the 3D depth effect */
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    z-index: 10;
+}
+
+.hero-card {
+    width: 100%;
+    position: relative;
+    /* Smooth elastic spin animation */
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    min-height: 550px; /* Ensures enough room for your paragraphs */
+}
+
+.hero-card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides the reverse side of the faces */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    
+    /* Premium Glassmorphism styling */
+    background: rgba(10, 10, 15, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 20px rgba(0, 243, 255, 0.05);
+}
+
+/* Keeps the front face looking normal */
+.hero-card-front {
+    transform: rotateY(0deg);
+}
+
+/* Flips the text on the back so it isn't mirrored */
+.hero-card-back {
+    transform: rotateY(180deg);
+    border-color: rgba(255, 0, 123, 0.3); /* Slight pink border on the back */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 20px rgba(255, 0, 255, 0.05);
+}
+
+/* Styling for your paragraphs */
+.about-content p {
+    color: #d1c5c7;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: justify;
+    margin-bottom: 12px;
+}
+
+.flip-hint {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+/* Mobile responsive fix */
+@media (max-width: 768px) {
+    .hero-card {
+        min-height: 700px; /* Needs to be taller on phones for text to fit */
+    }
+    .hero-card-face {
+        padding: 20px;
+    }
+    .about-content p {
+        font-size: 14px;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+
+.btn-custom {
+    /* Add your new font and color here */
+    font-family: 'Creepster', cursive;
+    color: #00ff66; /* Using a neon hacker green to match the glowing theme */
+    border-color: #00ff66; 
+    
+    /* Keep your existing button styles below */
+    position: relative;
+    background: transparent;
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-size: 18px; /* Creepster is a bit small, so bumping up the size helps */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: inline-block;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.4s ease;
+}
+
+/* Make sure the hover effect matches the new green! */
+.btn-custom:hover {
+    color: #050508;
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.6);
+}
+.btn-custom::before {
+    background: #00ff66;
+    /* ... keep existing before styles ... */
+}
+
+/* --- BRIGHT GLOWING CREEPSTER TYPING EFFECT --- */
+#typing {
+    font-family: 'Creepster', cursive;
+    color: #f1eaea; /* Pure white text */
+    /* Bright glowing light effect (White core, Neon Cyan outer glow) */
+    text-shadow: 
+        0 0 10px #9c8f8f, 
+        0 0 20px #1f646d, 
+        0 0 40px #219da3, 
+        0 0 80px rgba(0, 242, 255, 0.389);
+    
+    /* Bumped up the size slightly because Creepster naturally runs small */
+    font-size: clamp(1.8rem, 4vw, 2.5rem); 
+    letter-spacing: 2px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+/* --- AI SKILL NODES UI --- */
+.ai-skill-card {
+    background: rgba(10, 10, 15, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 12px;
+    padding: 30px 25px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ai-skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 0, 255, 0.5);
+}
+
+/* Holographic Scanning Laser */
+.ai-scanner {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.8), transparent);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    animation: scan 3s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes scan {
+    0% { top: -10%; }
+    50% { top: 110%; }
+    100% { top: -10%; }
+}
+
+.skill-label {
+    font-size: 16px;
+    color: #e4e4e7;
+    letter-spacing: 1px;
+}
+
+.skill-percent {
+    font-size: 24px;
+    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.glow-text { text-shadow: 0 0 15px currentColor; }
+
+/* Segmented Progress Track */
+.ai-progress-track {
+    height: 12px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    /* Adds faint grid lines in the background */
+    background-image: repeating-linear-gradient(
+        90deg, transparent, transparent 10px, rgba(0,0,0,0.8) 10px, rgba(0,0,0,0.8) 12px
+    );
+}
+
+.ai-progress-fill {
+    height: 100%;
+    width: 0%; /* Starts at 0, JS animates it */
+    border-radius: 4px;
+    transition: width 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Creates the blocky data chunks */
+    background-image: repeating-linear-gradient(
+        90deg, transparent, transparent 10px, rgba(0,0,0,0.6) 10px, rgba(0,0,0,0.6) 12px
+    );
+}
+
+/* =======================================================
+   --- MAGICAL SPINNING SOCIAL ORBIT UI (5 ICONS) ---
+======================================================= */
+.holographic-ring {
+    position: absolute;
+    top: 55%; left: 50%;
+    width: 600px; height: 600px;
+    margin-top: -300px; margin-left: -300px; /* Perfect centering */
+    pointer-events: none;
+    z-index: 5;
+    
+    /* The Magical Glowing Path */
+    border-radius: 50%;
+    border: 1px dashed rgba(251, 2, 64, 0.666);
+    box-shadow: 0 0 40px rgba(0, 243, 255, 0.05), inset 0 0 40px rgba(255, 0, 255, 0.05);
+    
+    /* The continuous slow orbit spin */
+    animation: orbitSpin 40s linear infinite;
+}
+
+/* Time-Freeze Magic: Pause the spin when hovering anywhere on the ring */
+.holographic-ring:hover {
+    animation-play-state: paused;
+}
+
+/* Base style for the Glass Icons */
+.ring-icon {
+    position: absolute;
+    width: 60px; height: 60px;
+    margin-top: -30px; margin-left: -30px; 
+    background: rgba(10, 10, 15, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(238, 14, 14, 0.327);
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 28px; color: #e7bcbc; text-decoration: none;
+    pointer-events: auto;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 0 10px rgba(0, 243, 255, 0.1);
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Gyroscopic lock: Counters the parent spin so icons stay upright! */
+    animation: counterSpin 40s linear infinite;
+}
+
+/* Pause the counter-spin when hovering too */
+.holographic-ring:hover .ring-icon {
+    animation-play-state: paused;
+    opacity: 0.3; /* Dims all icons */
+    filter: blur(2px); /* Blurs out the ones you aren't looking at */
+}
+
+/* The Magic Flare: Illuminates only the one you hover over */
+.holographic-ring .ring-icon:hover {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1.5); /* Pops the icon up */
+    color: #fff !important;
+    z-index: 20;
+}
+
+/* --- MATH: Distributing 5 icons in a perfect 360 degree circle --- */
+.icon-1 { top: 0%; left: 50%; }
+.icon-2 { top: 34.5%; left: 97.5%; }
+.icon-3 { top: 90.4%; left: 79.3%; }
+.icon-4 { top: 90.4%; left: 20.6%; }
+.icon-5 { top: 34.5%; left: 2.5%; }
+
+/* --- BRAND COLOR HOVER GLOWS --- */
+.icon-linkedin:hover { border-color: #0077b5; box-shadow: 0 0 30px #0077b5, inset 0 0 20px #fff; }
+.icon-github:hover { border-color: #ffffff; background: #ffffff; color: #000 !important; box-shadow: 0 0 30px #ffffff, inset 0 0 20px #fff; }
+.icon-mongodb:hover { border-color: #47A248; box-shadow: 0 0 30px #47A248, inset 0 0 20px #fff; }
+.icon-salesforce:hover { border-color: #00a1e0; box-shadow: 0 0 30px #00a1e0, inset 0 0 20px #fff; }
+.icon-microsoft:hover { border-color: #00a4ef; box-shadow: 0 0 30px #00a4ef, inset 0 0 20px #fff; }
+
+/* --- THE SPIN ANIMATIONS --- */
+@keyframes orbitSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes counterSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); } /* Rotates backward to stay upright */
+}
+
+/* Responsive Shrink for Mobile Devices */
+@media (max-width: 768px) {
+    .holographic-ring {
+        width: 320px; height: 320px;
+        margin-top: -160px; margin-left: -160px;
+    }
+    .ring-icon {
+        width: 45px; height: 45px;
+        margin-top: -22.5px; margin-left: -22.5px;
+        font-size: 20px;
+    }
+}
+
+/* =======================================================
+   --- 3D HOLOGRAPHIC COMMAND TERMINAL UI ---
+======================================================= */
+
+/* --- 1. THE 3D CERTIFICATION CUBE --- */
+.cube-scene {
+    width: 200px;
+    height: 200px;
+    perspective: 800px;
+    margin: 40px auto;
+}
+
+.cube-model {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: translateZ(-100px);
+    transition: transform 0.5s;
+    animation: spinCube 15s infinite linear;
+}
+
+.cube-scene:hover .cube-model {
+    animation-play-state: paused;
+}
+
+.cube-face {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(10, 10, 15, 0.8);
+    border: 2px solid var(--cyan);
+    box-shadow: inset 0 0 30px rgba(0, 243, 255, 0.2), 0 0 20px rgba(0, 243, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    color: #e4e4e7;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    backdrop-filter: blur(5px);
+}
+
+.cube-front  { transform: rotateY(  0deg) translateZ(100px); }
+.cube-right  { transform: rotateY( 90deg) translateZ(100px); border-color: var(--pink); box-shadow: inset 0 0 30px rgba(255, 0, 255, 0.2);}
+.cube-back   { transform: rotateY(180deg) translateZ(100px); border-color: var(--pink); box-shadow: inset 0 0 30px rgba(255, 0, 255, 0.2);}
+.cube-left   { transform: rotateY(-90deg) translateZ(100px); }
+.cube-top    { transform: rotateX( 90deg) translateZ(100px); border-color: #fff; }
+.cube-bottom { transform: rotateX(-90deg) translateZ(100px); border-color: #fff; }
+
+/* Professional Hover & Spin */
+@keyframes spinCube {
+    0% { transform: translateZ(-100px) rotateX(-15deg) rotateY(0deg); }
+    50% { transform: translateZ(-80px) rotateX(-15deg) rotateY(180deg); } 
+    100% { transform: translateZ(-100px) rotateX(-15deg) rotateY(360deg); }
+}
+
+/* --- 2. ACADEMIC TELEMETRY TIMELINE --- */
+.timeline-container {
+    border-left: 2px solid rgba(0, 243, 255, 0.3);
+    padding-left: 25px;
+    position: relative;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px; height: 12px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.mini-stat {
+    background: rgba(255,255,255,0.05);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* --- 3. HEXAGONAL SOFT SKILLS GRID --- */
+.hex-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: flex-start;
+}
+
+.hex-node {
+    width: 140px;
+    height: 60px;
+    background: rgba(0, 243, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%);
+    transition: all 0.4s ease;
+    cursor: crosshair;
+    border: 1px solid transparent; 
+}
+
+.hex-node span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 138px; height: 58px;
+    background: rgba(10, 10, 15, 0.9);
+    clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%);
+    transition: all 0.4s ease;
+}
+
+.hex-node:hover {
+    background: var(--pink); 
+    transform: scale(1.1);
+}
+
+.hex-node:hover span {
+    background: rgba(255, 0, 255, 0.2);
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+}
+
+/* =======================================================
+   --- ISOMETRIC RED MOTHERBOARD & DATA STREAMS ---
+======================================================= */
+.cyber-core-wrapper {
+    position: relative;
+    width: 100%;
+    height: 480px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.motherboard {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 340px; height: 340px; 
+    transform: translate(-50%, -20%) rotateX(60deg) rotateZ(-45deg);
+    transform-style: preserve-3d;
+    background: rgba(10, 10, 15, 0.9);
+    border: 2px solid #ff0044;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(255, 0, 68, 0.2), inset 0 0 50px rgba(255, 0, 68, 0.1);
+}
+
+.cpu-base {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 120px; height: 120px;
+    transform: translate(-50%, -50%) translateZ(15px); 
+    background: #0a0a0c;
+    border: 2px solid #ff0044;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff0044, inset 0 0 15px #ff0044;
+}
+
+/* Red Data Tracks & Packets */
+.data-track {
+    position: absolute;
+    background: rgba(255, 0, 68, 0.2);
+    box-shadow: 0 0 10px rgba(255, 0, 68, 0.5);
+}
+.track-top { width: 4px; height: 75px; top: 0; left: 50%; transform: translateX(-50%); }
+.track-bottom { width: 4px; height: 75px; bottom: 0; left: 50%; transform: translateX(-50%); }
+.track-left { width: 75px; height: 4px; top: 50%; left: 0; transform: translateY(-50%); }
+.track-right { width: 75px; height: 4px; top: 50%; right: 0; transform: translateY(-50%); }
+
+.packet {
+    position: absolute;
+    background: #fff;
+    box-shadow: 0 0 10px #fff, 0 0 20px #ff0044;
+    border-radius: 50%;
+}
+.track-top .packet, .track-bottom .packet { width: 4px; height: 15px; }
+.track-left .packet, .track-right .packet { width: 15px; height: 4px; }
+.track-top .packet { animation: flowY 2s linear infinite; }
+.track-bottom .packet { animation: flowYRev 2s linear infinite; }
+.track-left .packet { animation: flowX 2s linear infinite; }
+.track-right .packet { animation: flowXRev 2s linear infinite; }
+
+@keyframes flowY { 0% { top: 0; opacity: 0; } 50% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes flowYRev { 0% { bottom: 0; opacity: 0; } 50% { opacity: 1; } 100% { bottom: 100%; opacity: 0; } }
+@keyframes flowX { 0% { left: 0; opacity: 0; } 50% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes flowXRev { 0% { right: 0; opacity: 0; } 50% { opacity: 1; } 100% { right: 100%; opacity: 0; } }
+
+/* Server Nodes */
+.server-node {
+    position: absolute;
+    width: 30px; height: 30px;
+    background: #111;
+    border: 1px solid #ff0044;
+    border-radius: 5px;
+    transform: translateZ(5px);
+}
+.node-1 { top: -15px; left: 50%; transform: translateX(-50%) translateZ(5px); }
+.node-2 { bottom: -15px; left: 50%; transform: translateX(-50%) translateZ(5px); }
+.node-3 { top: 50%; left: -15px; transform: translateY(-50%) translateZ(5px); }
+.node-4 { top: 50%; right: -15px; transform: translateY(-50%) translateZ(5px); }
+
+/* --- CUBE MOUNTING FIX --- */
+.mounted-cube {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 200px; height: 200px;
+    transform: translate(-50%, -75%); 
+    margin: 0; 
+    z-index: 10;
+}
+
+.mounted-cube .cube-face {
+    background: rgba(10, 10, 15, 0.85);
+    border: 2px solid #ff0044 !important;
+    box-shadow: inset 0 0 20px rgba(255, 0, 68, 0.3), 0 0 15px rgba(255, 0, 68, 0.4) !important;
+    color: #ffb3c6;
+}
+
+.flip-hint {
+    position: relative;
+    z-index: 20;
+    margin-top: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Full 3D Multi-Directional Tumble */
+@keyframes spinCube {
+    0% { transform: translateZ(-100px) rotateX(0deg) rotateY(0deg); }
+    100% { transform: translateZ(-100px) rotateX(360deg) rotateY(360deg); }
+}
+
+/* =======================================================
+   --- RIGHT COLUMN: BIOMETRIC ANALYTICS UI ---
+======================================================= */
+
+/* The Cyber Panel Background */
+.cyber-panel {
+    background: rgba(10, 10, 15, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-left: 3px solid #00f3ff;
+    padding: 35px;
+    border-radius: 0 15px 15px 0;
+    position: relative;
+    box-shadow: 20px 20px 50px rgba(0,0,0,0.5);
+}
+
+/* Glowing connecting lines */
+.header-line {
+    height: 2px;
+    background: linear-gradient(90deg, #00f3ff, transparent);
+    opacity: 0.5;
+}
+
+/* --- TARGETING BRACKETS (Degree Info) --- */
+.degree-info {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.target-bracket {
+    position: absolute;
+    width: 20px; height: 20px;
+    border: 2px solid #ff00ff;
+}
+
+.top-left { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.bottom-right { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+/* --- 3D ENERGY CAPSULES (Semesters) --- */
+.glass-capsule {
+    width: 35px;
+    height: 140px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 40px; /* Pill shape */
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* The Glowing Liquid inside the tube */
+.neon-liquid {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    border-radius: 0 0 40px 40px;
+    /* Fills up smoothly on load */
+    animation: fillCapsule 2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    transform-origin: bottom;
+}
+
+/* Adds a 3D rim to the top of the liquid */
+.neon-liquid::after {
+    content: '';
+    position: absolute;
+    top: -5px; left: 0;
+    width: 100%; height: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+@keyframes fillCapsule {
+    0% { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+}
+
+/* --- HOLOGRAPHIC DATA SHARDS (Soft Skills) --- */
+.data-shard {
+    position: relative;
+    background: rgba(10, 10, 15, 0.8);
+    padding: 15px 25px;
+    /* Physically cuts the div into a sci-fi angled shape */
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+    color: #00f3ff;
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Inner glow and border illusion */
+.data-shard::after {
+    content: '';
+    position: absolute;
+    top: 1px; left: 1px; right: 1px; bottom: 1px;
+    background: rgba(10, 10, 15, 0.9);
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+    z-index: -1;
+}
+
+.data-shard span {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hover effects */
+.data-shard:hover {
+    background: #00f3ff;
+    color: #fff;
+    transform: translateY(-5px);
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+.data-shard:hover::after {
+    background: rgba(0, 243, 255, 0.2); /* Makes the inside glow */
+}
+
+/* Custom background colors for the liquid */
+.bg-cyan { background: #00f3ff; }
+.bg-pink { background: #ff00ff; }
+
+/* =======================================================
+   --- FEATURED PROJECTS (TOOL DESIGN & COLOR PATTERN) ---
+======================================================= */
+.tool-portal {
+    background: rgba(10, 10, 15, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Internal Glowing Base illusion */
+.portal-base {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 50%;
+    background: linear-gradient(0deg, var(--red) -200%, transparent 80%);
+    opacity: 0.2;
+    z-index: -1;
+    transition: opacity 0.4s ease;
+}
+
+/* The Animated Scanner Line */
+.portal-scanner {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--red);
+    box-shadow: 0 0 15px var(--red);
+    animation: portalScan 4s linear infinite;
+    z-index: 10;
+    pointer-events: none;
+}
+
+@keyframes portalScan {
+    0% { top: 0; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Advanced Hover Physics */
+.tool-portal:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(255, 0, 68, 0.5);
+    box-shadow: 0 15px 30px rgba(255, 0, 68, 0.3), inset 0 0 20px rgba(255, 0, 68, 0.2);
+}
+.tool-portal:hover .portal-base { opacity: 1; }
+
+.title-3d {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Cyber Tag badges */
+.tech-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 0, 68, 0.3);
+    border-radius: 4px;
+    background: rgba(255, 0, 68, 0.05);
+    font-weight: bold;
+}
+
+.tool-access {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: letter-spacing 0.3s ease;
+}
+.tool-access:hover { letter-spacing: 4px; }
+
+/* =======================================================
+   --- TRANSMISSION CONSOLE (Green Connect) UI ---
+======================================================= */
+.transmission-console {
+    max-width: 650px;
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid var(--green);
+    padding: 50px 30px;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+
+/* Green Scanner Line */
+.console-scanner {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--green);
+    box-shadow: 0 0 15px var(--green);
+    animation: portalScan 4s linear infinite;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Radar Pulsar Button */
+.radar-pulsar {
+    position: relative;
+    width: 300px; height: 80px;
+    margin: 0 auto;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.radar-pulse {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(0, 243, 255, 0.5); /* Base blue color */
+    border-radius: 50px;
+    animation: pulseRadar 2.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    pointer-events: none;
+}
+
+/* Radar Rings fade to Green */
+.console-green .radar-pulse { border-color: rgba(0, 255, 102, 0.5); }
+
+.ring-1 { width: 100%; height: 100%; animation-delay: 0s; }
+.ring-2 { width: 100%; height: 100%; animation-delay: 1.25s; }
+
+@keyframes pulseRadar {
+    0% { width: 220px; height: 60px; opacity: 1; }
+    100% { width: 380px; height: 150px; opacity: 0; }
+}
+
+.btn-uplink {
+    position: relative;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-decoration: none;
+    z-index: 5;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    padding: 15px 35px;
+}
+
+.btn-uplink-green {
+    background: rgba(0, 255, 102, 0.1);
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+}
+
+.btn-uplink-green:hover {
+    background: #00ff66;
+    color: #000;
+    box-shadow: 0 0 30px #00ff66;
+    transform: scale(1.05);
+}
+
+.console-id {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* =======================================================
+   --- SYSTEM FOOTER (Structured Grid) UI ---
+======================================================= */
+.system-footer {
+    position: relative;
+    background: rgba(5, 5, 8, 0.95);
+    border-top: 1px solid rgba(0, 243, 255, 0.2);
+    overflow: hidden;
+}
+
+/* Background Technical Grid */
+.footer-grid {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: 0;
+    opacity: 0.3;
+}
+
+.system-footer p { position: relative; z-index: 1; }
+/* =======================================================
+   --- 3D ANIMATED BACKGROUND (RED COIN & GREEN LIGHTS) ---
+======================================================= */
+
+.end-system-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* Keeps the massive 3D objects from creating scrollbars */
+    background: radial-gradient(circle at 50% 50%, #08080c 0%, #020203 100%);
+}
+
+/* Ensure foreground content sits ON TOP of the 3D background */
+.z-index-2 {
+    z-index: 2;
+}
+
+.bg-3d-scene {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none; /* Allows user to click buttons through the background */
+    perspective: 1000px;
+}
+
+/* --- AMBIENT GLOWING LIGHTS --- */
+.ambient-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: drift 15s infinite alternate ease-in-out;
+}
+
+.glow-red {
+    top: 10%; left: 10%;
+    width: 500px; height: 500px;
+    background: var(--red);
+}
+
+.glow-green {
+    bottom: 20%; right: 5%;
+    width: 600px; height: 600px;
+    background: var(--green);
+    animation-delay: -5s;
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 150px) scale(1.2); }
+}
+
+/* --- THE 3D RED FLOATING COIN --- */
+.floating-coin-container {
+    position: absolute;
+    top: 30%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    transform-style: preserve-3d;
+    animation: floatOrbit 20s infinite linear;
+}
+
+.coin-3d {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: spin3DCoin 10s infinite linear;
+}
+
+/* The faces of the coin */
+.coin-face {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    /* Red frosted glass look */
+    background: linear-gradient(135deg, rgba(255, 0, 68, 0.4), rgba(20, 0, 5, 0.8));
+    border: 4px solid var(--red);
+    box-shadow: 0 0 50px rgba(255, 0, 68, 0.5), inset 0 0 40px rgba(255, 0, 68, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+/* Creating the 3D thickness */
+.coin-front { transform: translateZ(15px); }
+.coin-back { transform: translateZ(-15px); background: rgba(255, 0, 68, 0.1); }
+
+/* The animations that make it spin and float through the background */
+@keyframes spin3DCoin {
+    0% { transform: rotateY(0deg) rotateX(20deg); }
+    100% { transform: rotateY(360deg) rotateX(20deg); }
+}
+
+@keyframes floatOrbit {
+    0% { top: 20%; left: 10%; transform: scale(1); }
+    33% { top: 50%; left: 80%; transform: scale(1.5); }
+    66% { top: 80%; left: 30%; transform: scale(0.8); }
+    100% { top: 20%; left: 10%; transform: scale(1); }
+}
+
+/* --- FLOATING ENERGY PARTICLES --- */
+.particle {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 15px #fff;
+    animation: rise 10s infinite linear;
+    opacity: 0;
+}
+
+.p1 { left: 20%; bottom: -10%; box-shadow: 0 0 15px var(--red); background: var(--red); animation-delay: 0s; }
+.p2 { left: 70%; bottom: -10%; box-shadow: 0 0 15px var(--green); background: var(--green); animation-delay: 3s; animation-duration: 12s; }
+.p3 { left: 40%; bottom: -10%; box-shadow: 0 0 15px var(--cyan); background: var(--cyan); animation-delay: 6s; animation-duration: 8s; }
+
+@keyframes rise {
+    0% { bottom: -10%; opacity: 0; transform: translateX(0); }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { bottom: 110%; opacity: 0; transform: translateX(100px); }
+}
+
+.iso-grid-floor {
+  /* ... your existing properties (width, height, background-image, transform, etc.) ... */
+  
+  /* Add this line: */
+  animation: grid-scroll 3s linear infinite; 
+}
+
+/* Add these keyframes to tell the grid how to move: */
+@keyframes grid-scroll {
+  0% { 
+    background-position: 0px 0px; 
+  }
+  100% { 
+    /* NOTE: This number (50px) must match the background-size you set for the grid */
+    background-position: 50px 50px; 
+  }
+}
+
+/* Add the animation line to your ambient glows */
+.ambient-glow {
+  /* ... your existing properties ... */
+  animation: pulse-glow 4s ease-in-out infinite alternate;
+}
+
+/* Add the float animation to your 3D models */
+.iso-model {
+  /* ... your existing properties ... */
+  animation: float-model 3s ease-in-out infinite alternate;
+}
+
+/* Keyframes for the pulsing background lights */
+@keyframes pulse-glow {
+  0% { 
+    opacity: 0.15; 
+    transform: scale(0.9); 
+  }
+  100% { 
+    opacity: 0.35; 
+    transform: scale(1.1); 
+  }
+}
+
+/* Keyframes to make the 3D models hover up and down */
+@keyframes float-model {
+  0% { 
+    transform: translateY(0px); 
+  }
+  100% { 
+    transform: translateY(-20px); 
+  }
+}
+
+ /* ADD THIS TO THE BOTTOM OF por.css */
+
+/* Keep the 3D canvas fixed in the background */
+#canvas-container {
+    position: fixed; 
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0; 
+    pointer-events: none;
+}
+
+/* Push all your normal website content on top of the 3D background */
+#ui-layer {
+    position: relative; 
+    z-index: 10;
+}
+
+/* Glassmorphism Cards for Projects */
+.glass-card {
+    background: rgba(10, 5, 10, 0.6);
+    backdrop-filter: blur(16px); 
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 0, 127, 0.3);
+    border-radius: 12px; 
+    padding: 2rem;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 32px 0 rgba(255, 0, 127, 0.05);
+    height: 100%; 
+    border-top: 1px solid var(--rose);
+}
+.glass-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--green);
+    box-shadow: 0 15px 40px 0 rgba(0, 255, 102, 0.2);
+}
+
+/* Initialize Button & Tech Badges */
+.tech-badge {
+    background: rgba(0, 255, 102, 0.1);
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 6px 14px; border-radius: 4px;
+    font-size: 0.8rem; letter-spacing: 1px;
+}
+.btn-init {
+    color: var(--rose); cursor: pointer;
+    text-decoration: none; font-weight: bold;
+    transition: all 0.3s; background: transparent;
+    border: none; padding: 0;
+}
+.btn-init:hover { color: white; text-shadow: 0 0 10px var(--rose); }
+
+/* Modal System Styling */
+.cyber-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+    z-index: 1000; display: none; justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.cyber-modal-overlay.active { display: flex; opacity: 1; }
+.cyber-modal {
+    background: #050205; border: 1px solid var(--rose);
+    width: 90%; max-width: 650px; padding: 40px;
+    position: relative; transform: translateY(50px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 50px rgba(255, 0, 127, 0.15);
+}
+.cyber-modal-overlay.active .cyber-modal { transform: translateY(0); }
+.close-modal {
+    position: absolute; top: 15px; right: 20px;
+    color: var(--green); font-size: 1.5rem; cursor: pointer;
+    background: none; border: none; font-family: 'Orbitron';
+}
+.modal-image-container {
+    width: 100%; height: 220px; overflow: hidden;
+    border: 1px solid var(--green); margin-bottom: 20px; position: relative;
+}
+.modal-image-container::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, transparent 80%, #050205 100%);
+}
+#modalImage {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(20%) sepia(30%) hue-rotate(300deg); 
+    transition: filter 0.3s;
+}
+#modalImage:hover { filter: grayscale(0%) sepia(0%) hue-rotate(0deg); }
