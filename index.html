@@ -4,21 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rebekkha — Portfolio</title>
+    
     <meta name="title" content="Rebekkha — Portfolio">
     <meta name="description" content="A dedicated Computer Technology student crafting elegant, user-friendly, and highly responsive web experiences.">
     <meta name="keywords" content="Rebekkha, Portfolio, Web Developer, Front-end Developer, UI/UX Design, C++, JavaScript, Student">
     <meta name="author" content="Rebekkha Thavamani">
     <meta name="theme-color" content="#080610">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourwebsite.com/">
+    <meta property="og:url" content="https://frozenn.in/">
     <meta property="og:title" content="Rebekkha — Portfolio">
-    <meta property="og:description" content="A dedicated Computer Technology student crafting elegant, user-friendly, and highly responsive web experiences.">
-    <meta property="og:image" content="images/card.png">
+    <meta property="og:description" content="Dedicated Computer Technology student crafting responsive web experiences.">
+    <meta property="og:image" content="https://frozenn.in/images/card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://yourwebsite.com/">
+    <meta property="twitter:url" content="https://frozenn.in/">
     <meta property="twitter:title" content="Rebekkha — Portfolio">
-    <meta property="twitter:description" content="A dedicated Computer Technology student crafting elegant, user-friendly, and highly responsive web experiences.">
-    <meta property="twitter:image" content="images/card.png">
+    <meta property="twitter:description" content="Dedicated Computer Technology student crafting responsive web experiences.">
+    <meta property="twitter:image" content="https://frozenn.in/images/card.png">
+
     <link rel="icon" href="images/rose.png">
     <link rel="apple-touch-icon" href="images/rose.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,23 +39,26 @@
 </div>
 
 <nav id="navbar">
-    <a class="nav-brand" href="#">R.</a>
+    <div class="nav-container">
+        <a class="nav-brand" href="#">Rebekkha</a>
+        
+        <div class="nav-links">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Work</a>
+            <a href="#journey" class="nav-link">Journey</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
 
-    <div class="nav-links">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Work</a>
-        <a href="#journey" class="nav-link">Journey</a>
-        <a href="#contact" class="nav-link">Contact</a>
-    </div>
-
-    <div class="nav-actions">
-        <a href="#contact" class="nav-cta">Hire Me</a>
-        <button id="themeToggle" aria-label="Toggle theme">
-            <span id="themeIcon"></span>
-        </button>
-        <button class="nav-hamburger" id="hamburger" aria-label="Menu">
-            <span></span><span></span>
-        </button>
+        <div class="nav-actions">
+            <button id="themeToggle" aria-label="Toggle theme">
+                <span id="themeIcon"></span>
+            </button>
+            <a href="#contact" class="nav-cta">Connect</a>
+            <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </div>
 </nav>
 
@@ -58,7 +67,6 @@
     <a href="#projects" class="mob-link">Work</a>
     <a href="#journey" class="mob-link">Journey</a>
     <a href="#contact" class="mob-link">Contact</a>
-    <a href="#contact" class="mob-cta">Hire Me</a>
 </div>
 
 <section id="home" class="hero">
@@ -278,24 +286,53 @@
                     <h4 class="block-heading">Soft Skills</h4>
                     <p class="block-sub">Interpersonal strengths</p>
                     <div class="soft-grid">
-                        <div class="soft-item"><span class="soft-dot"></span><span>Leadership</span></div>
-                        <div class="soft-item"><span class="soft-dot"></span><span>Communication</span></div>
-                        <div class="soft-item"><span class="soft-dot"></span><span>Teamwork</span></div>
-                        <div class="soft-item"><span class="soft-dot"></span><span>Time Management</span></div>
-                        <div class="soft-item"><span class="soft-dot"></span><span>Problem Solving</span></div>
-                        <div class="soft-item"><span class="soft-dot"></span><span>Adaptability</span></div>
+                        <div class="soft-item">
+                            <span class="soft-dot"></span>
+                            <span>Leadership</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-dot"></span>
+                            <span>Communication</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-dot"></span>
+                            <span>Teamwork</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-dot"></span>
+                            <span>Time Management</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-dot"></span>
+                            <span>Problem Solving</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-dot"></span>
+                            <span>Adaptability</span>
+                        </div>
                     </div>
                 </div>
+                
                 <div class="additional-skills-card" style="margin-top: 1.8rem;">
                     <h4 class="block-heading">Additional Skills</h4>
                     <p class="block-sub">Creative tools & design</p>
                     <div class="bullet-list">
-                        <div class="bullet-item"><span class="bullet-dot"></span><span><strong>Canva:</strong> Poster Design</span></div>
-                        <div class="bullet-item"><span class="bullet-dot"></span><span><strong>Canva:</strong> Presentation Design</span></div>
-                        <div class="bullet-item"><span class="bullet-dot"></span><span><strong>Canva:</strong> Social Media Graphics</span></div>
+                        <div class="bullet-item">
+                            <span class="bullet-dot"></span>
+                            <span><strong>Canva:</strong> Poster Design</span>
+                        </div>
+                        <div class="bullet-item">
+                            <span class="bullet-dot"></span>
+                            <span><strong>Canva:</strong> Presentation Design</span>
+                        </div>
+                        <div class="bullet-item">
+                            <span class="bullet-dot"></span>
+                            <span><strong>Canva:</strong> Social Media Graphics</span>
+                        </div>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
