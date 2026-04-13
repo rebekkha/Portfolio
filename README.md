@@ -1,4 +1,4 @@
-<h1 align="center">🌹 Rebekkha — Personal Portfolio</h1>
+<h1 align="center">Rebekkha — Personal Portfolio</h1>
 
 <p align="center">
   A modern, responsive & interactive portfolio crafted with elegance and precision.
