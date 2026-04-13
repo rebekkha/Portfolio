@@ -1,70 +1,79 @@
-# 🌹 Rebekkha — Personal Portfolio
+<h1 align="center">🌹 Rebekkha — Personal Portfolio</h1>
 
-A modern, responsive, and interactive personal portfolio website designed to showcase academic achievements, technical skills, and featured projects with a clean and elegant user experience.
+<p align="center">
+  A modern, responsive & interactive portfolio crafted with elegance and precision.
+</p>
 
-![Portfolio Preview](image/rose.png)
+<p align="center">
+  <img src="image/rose.png" width="80%" alt="Portfolio Preview"/>
+</p>
+
+---
+
+## ✨ Overview
+
+A visually refined portfolio designed to present  
+academic achievements, technical skills, and projects  
+through a smooth and immersive user experience.
 
 ---
 
 ## 🚀 Features
 
-- 🌗 **Dark & Light Mode**  
-  Smooth theme switching using CSS variables and custom SVG icons.
-
-- ⏳ **Custom Preloader**  
-  Minimal loading screen with a centered animated spinner.
-
-- 🎯 **Scroll-Based Animations**  
-  Powered by `IntersectionObserver` for:
-  - Reveal animations  
-  - Skill progress bars  
-  - Circular indicators  
-
-- 🔁 **Infinite Scrolling Marquee**  
-  Continuous animated track highlighting core skills.
-
-- 📰 **Editorial Project Layout**  
-  Magazine-style grid with glowing effects based on tech stack.
-
-- 🕒 **Interactive Timeline**  
-  Clean visual representation of academic journey and goals.
-
-- 📱 **Fully Responsive**  
-  Optimized for all devices using CSS Grid, Flexbox, and Bootstrap.
+✦ 🌗 Dark / Light mode toggle  
+✦ ⏳ Custom loading screen  
+✦ 🎯 Scroll-triggered animations  
+✦ 🔁 Infinite scrolling marquee  
+✦ 📰 Editorial-style project layout  
+✦ 🕒 Interactive timeline  
+✦ 📱 Fully responsive design  
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **HTML5**
-- **CSS3** (Custom Properties, Animations, Glassmorphism)
-- **Bootstrap 5**
-- **JavaScript (ES6)**
-- **Google Fonts** — DM Serif Display, DM Sans, JetBrains Mono
-- **Devicon** — Tech icons
+<p align="center">
+
+HTML5 • CSS3 • Bootstrap 5 • JavaScript (ES6)  
+DM Serif Display • DM Sans • JetBrains Mono  
+
+</p>
 
 ---
 
-## 📁 Featured Projects
+## 💼 Featured Projects
 
-- 🔹 [GlowNest Aesthetics](https://github.com/rebekkha/Glownest)  
-  Responsive facial product website with modern UI and animations.
+<p align="center">
 
-- 🔹 [To-Do Manager](https://github.com/rebekkha/To-Do)  
-  Lightweight and fast task management app.
+🔹 <a href="https://github.com/rebekkha/Glownest">GlowNest Aesthetics</a>  
+🔹 <a href="https://github.com/rebekkha/To-Do">To-Do Manager</a>  
+🔹 <a href="https://github.com/rebekkha/GradeCalculator">Grade Calculator</a>  
+🔹 <a href="https://github.com/rebekkha/loginform">Clean Login Form</a>  
 
-- 🔹 [Grade Calculator](https://github.com/rebekkha/GradeCalculator)  
-  Simple tool for calculating grades and percentages.
-
-- 🔹 [Clean Login Form](https://github.com/rebekkha/loginform)  
-  Minimal and responsive login UI component.
+</p>
 
 ---
 
-## ⚙️ Installation & Usage
+## 🎨 Customization
 
-This is a static frontend project — no dependencies required.
+✦ Edit theme colors in `styles.css`  
+✦ Update project links in `index.html`  
+✦ Replace preview image in `image/rose.png`  
 
-```bash
-git clone https://github.com/rebekkha/portfolio.git
-cd portfolio
+---
+
+## 🤝 Connect
+
+<p align="center">
+
+📧 rebekkhathavamani@gmail.com  
+💼 LinkedIn: Rebekkha Thavamani  
+💻 GitHub: <a href="https://github.com/rebekkha">@rebekkha</a>  
+
+</p>
+
+---
+
+<p align="center">
+  <i>Crafted with intent ✨</i>
+</p>
