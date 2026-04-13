@@ -1,393 +1,513 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>𝕽𝖔𝖘𝖊</title>
-
-
+    <link rel="icon" href="image/rose.png">
+    <title>Rebekkha — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 </head>
-
-
-
 <body>
 
-<div class="noise"></div>
+<div id="loader">
+    <div class="circular-spinner"></div>
+</div>
 
-
-
-<div id="3d-container"></div>
-
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
-    <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
-        
-        <a class="navbar-brand fw-bold m-0" href="#">🌹 Rose</a>
-        
-        <div class="theme-switch-wrapper">
-            <div class="mode-text">MODE</div>
-            <label class="mechanical-switch">
-                <input type="checkbox" id="checkbox" />
-                <div class="switch-plate">
-                    <div class="screw top-left"></div>
-                    <div class="screw top-right"></div>
-                    <div class="screw bottom-left"></div>
-                    <div class="screw bottom-right"></div>
-                    
-                    <span class="label-on">ON</span>
-                    <div class="toggle-base">
-                        <div class="toggle-button"></div>
-                    </div>
-                    <span class="label-off">OFF</span>
-                </div>
-            </label>
-        </div>
-
+<nav id="navbar">
+    <a class="nav-brand" href="#">R.</a>
+    <div class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Work</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Contact</a>
     </div>
+    <div class="nav-actions">
+        <button id="themeToggle" aria-label="Toggle theme">
+            <span id="themeIcon"></span>
+        </button>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span>
+    </button>
 </nav>
 
-<section class="hero reveal active">
-    <div class="hero-card-scene">
-        <div class="hero-card" id="myHeroCard" onclick="toggleFlip()">
-            
-            <div class="hero-card-face hero-card-front">
-                <h1 class="display-1 fw-bold" style="font-family: 'Audiowide', cursive;">Hello,I'm Rebekkha </h1>
-                <div class="typing-container mb-4">
-                    <span id="typing"></span>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mob-link">About</a>
+    <a href="#projects" class="mob-link">Work</a>
+    <a href="#journey" class="mob-link">Journey</a>
+    <a href="#contact" class="mob-link">Contact</a>
+</div>
+
+<section id="home" class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="hero-content">
+        <div class="hero-eyebrow reveal">
+            <span class="eyebrow-dot"></span>
+            <span>Available for opportunities</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+            <span class="title-line">Hello,</span>
+            <span class="title-line italic-serif">I'm Rebekkha.</span>
+        </h1>
+
+        <div class="hero-typing reveal">
+            <span id="typing"></span>
+        </div>
+
+        <p class="hero-desc reveal">
+            A dedicated Computer Technology student crafting elegant,
+            user-friendly, and highly responsive web experiences.
+        </p>
+
+        <div class="hero-actions reveal">
+            <button class="btn-primary" onclick="scrollToSection('about')">View Profile</button>
+            <button class="btn-ghost" onclick="scrollToSection('projects')">See My Work <span class="arrow">→</span></button>
+        </div>
+    </div>
+
+    <div class="hero-scroll-hint reveal">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+</section>
+
+<div class="marquee-strip">
+    <div class="marquee-track">
+        <span>C++ Development</span><span class="dot">·</span>
+        <span>UI/UX Design</span><span class="dot">·</span>
+        <span>Data Structures</span><span class="dot">·</span>
+        <span>Front-End Engineering</span><span class="dot">·</span>
+        <span>Algorithms</span><span class="dot">·</span>
+        <span>Web Aesthetics</span><span class="dot">·</span>
+        <span>C++ Development</span><span class="dot">·</span>
+        <span>UI/UX Design</span><span class="dot">·</span>
+        <span>Data Structures</span><span class="dot">·</span>
+        <span>Front-End Engineering</span><span class="dot">·</span>
+        <span>Algorithms</span><span class="dot">·</span>
+        <span>Web Aesthetics</span><span class="dot">·</span>
+    </div>
+</div>
+
+<section id="about" class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">01 — About</span>
+            <h2 class="section-title">Professional <em>Overview</em></h2>
+        </div>
+
+        <div class="about-row-1">
+            <div class="about-bio-block reveal">
+                <div class="about-avatar">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-initials">R</div>
                 </div>
-                <p class="lead text-secondary mb-4" style="font-family: 'UnifrakturCook', cursive; color: white;">Student | Developer | Designer</p>
-                <div class="flip-hint text-pink mb-4" style="font-family: 'Creepster', cursive; color: red;">Click anywhere on card to read about me ⤵</div>
-                
-                
-                <button class="btn-custom" style="font-family: 'Creepster', cursive; color: #17b456; border-color: #21b45c; font-size: 20px;" onclick="event.stopPropagation(); scrollToSection('skills')">View My Universe</button>
+                <div class="about-bio-text">
+                    <h3 class="bio-name">Rebekkha Thavamani</h3>
+                    <span class="bio-role">B.Sc. Computer Technology</span>
+                    <p class="bio-para">
+                        I'm a passionate student at <strong>Bharathidasan College of Arts & Science</strong>,
+                        Trichy. With a strong foundation in system-level programming and a sharp eye
+                        for modern design, I bridge the gap between complex algorithms and
+                        beautiful, intuitive user interfaces.
+                    </p>
+                    <p class="bio-para">
+                        My goal is to combine analytical thinking from C++ and data structures
+                        with clean front-end craftsmanship to build products people genuinely love using.
+                    </p>
+                    <div class="bio-chips">
+                        <span class="bio-chip">📍 Trichy, Tamil Nadu</span>
+                        <span class="bio-chip">🎓 2nd Year</span>
+                        <span class="bio-chip">🚀 Open to Internships</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="hero-card-face hero-card-back">
-                <h3 class="fw-bold mb-3 text-cyan" style="font-family: 'Creepster', cursive; color: rgb(15, 225, 15);">ABOUT ME</h3>
-                <div class="about-content">
-                    <p>I am M. Rebekkha Thavamani, a dedicated and enthusiastic Computer Technology student with a strong passion for web design and development. I specialize in creating visually appealing, user-friendly, and responsive websites using HTML, CSS, JavaScript, and Bootstrap.</p>
-                    <p>I possess hands-on experience in programming languages such as C and C++, along with a solid understanding of data structures and object-oriented programming. I have successfully developed projects including a Tic Tac Toe game using MIT App Inventor and a dynamic personal portfolio website featuring modern design</p>  
+            <div class="about-stats-block reveal">
+                <div class="stat-card">
+                    <span class="stat-big">1000<sup>+</sup></span>
+                    <span class="stat-name">LinkedIn Learning</span>
+                    <span class="stat-sub">Courses completed</span>
                 </div>
-                <button class="btn-custom mt-3" onclick="event.stopPropagation(); scrollToSection('skills')">View My Universe</button>
+                <div class="stat-card">
+                    <span class="stat-big">11<sup>+</sup></span>
+                    <span class="stat-name">Microsoft</span>
+                    <span class="stat-sub">Certifications earned</span>
+                </div>
+                <div class="stat-card stat-span-2">
+                    <span class="stat-big">69<sup>+</sup></span>
+                    <span class="stat-name">Salesforce Trails</span>
+                    <span class="stat-sub">123,425 Points</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-row-2">
+            <div class="academic-block reveal">
+                <h4 class="block-heading">📊 Academic Performance</h4>
+                <p class="block-sub">Semester-wise score overview</p>
+                <div class="arc-grid">
+                    <div class="arc-item" data-pct="80">
+                        <div class="arc-wrap">
+                            <svg class="arc-svg" viewBox="0 0 100 100">
+                                <circle class="arc-track" cx="50" cy="50" r="38"/>
+                                <circle class="arc-fill" cx="50" cy="50" r="38" data-pct="80"/>
+                            </svg>
+                            <div class="arc-center">
+                                <span class="arc-pct">80%</span>
+                            </div>
+                        </div>
+                        <span class="arc-label">Semester 1</span>
+                        <span class="arc-grade">Distinction</span>
+                    </div>
+                    <div class="arc-item" data-pct="90">
+                        <div class="arc-wrap">
+                            <svg class="arc-svg" viewBox="0 0 100 100">
+                                <circle class="arc-track" cx="50" cy="50" r="38"/>
+                                <circle class="arc-fill arc-fill-top" cx="50" cy="50" r="38" data-pct="90"/>
+                            </svg>
+                            <div class="arc-center">
+                                <span class="arc-pct">90%</span>
+                            </div>
+                        </div>
+                        <span class="arc-label">Semester 2</span>
+                        <span class="arc-grade">High Distinction</span>
+                    </div>
+                    <div class="arc-item" data-pct="77">
+                        <div class="arc-wrap">
+                            <svg class="arc-svg" viewBox="0 0 100 100">
+                                <circle class="arc-track" cx="50" cy="50" r="38"/>
+                                <circle class="arc-fill" cx="50" cy="50" r="38" data-pct="77"/>
+                            </svg>
+                            <div class="arc-center">
+                                <span class="arc-pct">77%</span>
+                            </div>
+                        </div>
+                        <span class="arc-label">Semester 3</span>
+                        <span class="arc-grade">First Class</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-block reveal">
+                <h4 class="block-heading">💻 Technical Skills</h4>
+                <p class="block-sub">Languages & tools I work with</p>
+                <div class="skill-list">
+                    <div class="skill-row">
+                        <div class="skill-label-row">
+                            <span class="skill-name">C / C++</span>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-width="85">
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-label-row">
+                            <span class="skill-name">HTML / CSS</span>
+                            <span class="skill-pct">90%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-width="90">
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-label-row">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-pct">75%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-width="75">
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-label-row">
+                            <span class="skill-name">Data Structures</span>
+                            <span class="skill-pct">80%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-width="80">
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-label-row">
+                            <span class="skill-name">UI/UX Design</span>
+                            <span class="skill-pct">70%</span>
+                        </div>
+                        <div class="skill-track">
+                            <div class="skill-fill" data-width="70">
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="extras-block reveal">
+                <div class="soft-card">
+                    <h4 class="block-heading">🤝 Soft Skills</h4>
+                    <div class="soft-grid">
+                        <div class="soft-item">
+                            <span class="soft-icon">🧭</span>
+                            <span>Leadership</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-icon">💬</span>
+                            <span>Communication</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-icon">🤲</span>
+                            <span>Teamwork</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-icon">⏱️</span>
+                            <span>Time Management</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-icon">🧩</span>
+                            <span>Problem Solving</span>
+                        </div>
+                        <div class="soft-item">
+                            <span class="soft-icon">🎯</span>
+                            <span>Adaptability</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <h4 class="block-heading">📜 Learning Achievements</h4>
+                    <div class="cert-list">
+                        <div class="cert-item">
+                            <span class="cert-dot"></span>
+                            <span>LinkedIn Learning — 1000+ courses completed</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-dot"></span>
+                            <span>Microsoft Certifications — 11+ earned</span>
+                        </div>
+                        <div class="cert-item">
+                            <span class="cert-dot"></span>
+                            <span>Salesforce Trails — 69+ trails / 123,425 pts</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
         </div>
     </div>
 </section>
 
-
-<section class="container my-5 py-5 reveal" id="skills">
-    <h2 class="text-center mb-5 section-title" style="font-family: 'Audiowide', cursive; text-shadow: 0 0 15px var(--cyan);">Core Intelligence</h2>
-
-    <div class="row g-4 justify-content-center">
-        
-        <div class="col-md-4">
-            <div class="ai-skill-card">
-                <div class="ai-scanner"></div>
-                <div class="d-flex justify-content-between align-items-end mb-3">
-                    <span class="skill-label" style="font-family: 'Audiowide', cursive;">C Programming</span>
-                    <span class="skill-percent text-cyan glow-text" data-target="90">0%</span>
-                </div>
-                <div class="ai-progress-track">
-                    <div class="ai-progress-fill bg-cyan" data-width="90%"></div>
-                </div>
-            </div>
+<section id="projects" class="section section-alt">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">02 — Work</span>
+            <h2 class="section-title">Featured <em>Projects</em></h2>
         </div>
 
-        <div class="col-md-4">
-            <div class="ai-skill-card">
-                <div class="ai-scanner"></div>
-                <div class="d-flex justify-content-between align-items-end mb-3">
-                    <span class="skill-label" style="font-family: 'Audiowide', cursive;">Data Structures</span>
-                    <span class="skill-percent text-pink glow-text" data-target="80">0%</span>
-                </div>
-                <div class="ai-progress-track">
-                    <div class="ai-progress-fill bg-pink" data-width="80%"></div>
-                </div>
-            </div>
-        </div>
+        <div class="projects-list">
 
-        <div class="col-md-4">
-            <div class="ai-skill-card">
-                <div class="ai-scanner"></div>
-                <div class="d-flex justify-content-between align-items-end mb-3">
-                    <span class="skill-label" style="font-family: 'Audiowide', cursive;">UI/UX Design</span>
-                    <span class="skill-percent text-cyan glow-text" data-target="85">0%</span>
+            <article class="project-item reveal">
+                <div class="project-visual" style="--p-color: 240, 168, 185;">
+                    <div class="project-glow"></div>
+                    <i class="devicon-html5-plain project-icon"></i>
+                    <span class="project-number">01</span>
                 </div>
-                <div class="ai-progress-track">
-                    <div class="ai-progress-fill bg-cyan" data-width="85%"></div>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag accent-tag">Web Design</span>
+                        <span class="project-year">2024</span>
+                    </div>
+                    <h3 class="project-name">GlowNest Aesthetics</h3>
+                    <p class="project-desc">A responsive online facial product website featuring modern UI design, glowing visual effects, and smooth animations to create a premium user experience.</p>
+                    <div class="project-tags">
+                        <span>UI/UX</span>
+                        <span>Animations</span>
+                        <span>E-Commerce</span>
+                    </div>
+                    <a href="https://github.com/rebekkha/Glownest" target="_blank" class="project-link">
+                        View Repository
+                        <i class="devicon-github-original"></i>
+                    </a>
                 </div>
-            </div>
-        </div>
+            </article>
 
+            <article class="project-item project-reverse reveal">
+                <div class="project-visual" style="--p-color: 168, 240, 204;">
+                    <div class="project-glow"></div>
+                    <i class="devicon-javascript-plain project-icon" style="color: rgb(168,240,204)"></i>
+                    <span class="project-number">02</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" style="color:rgb(168,240,204);background:rgba(168,240,204,0.1);border-color:rgba(168,240,204,0.3);">Web App</span>
+                        <span class="project-year">2024</span>
+                    </div>
+                    <h3 class="project-name">To-Do Manager</h3>
+                    <p class="project-desc">A fast, responsive task management web app engineered to help users organize, filter, and persistently track their daily activities and workflows.</p>
+                    <div class="project-tags">
+                        <span>Productivity</span>
+                        <span>State Management</span>
+                        <span>DOM Manipulation</span>
+                    </div>
+                    <a href="https://github.com/rebekkha/To-Do" target="_blank" class="project-link">
+                        View Repository
+                        <i class="devicon-github-original"></i>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-item reveal">
+                <div class="project-visual" style="--p-color: 168, 194, 240;">
+                    <div class="project-glow"></div>
+                    <i class="devicon-cplusplus-plain project-icon" style="color: rgb(168,194,240)"></i>
+                    <span class="project-number">03</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag" style="color:rgb(168,194,240);background:rgba(168,194,240,0.1);border-color:rgba(168,194,240,0.3);">Utility Tool</span>
+                        <span class="project-year">2024</span>
+                    </div>
+                    <h3 class="project-name">Grade Calculator</h3>
+                    <p class="project-desc">A precision-built lightweight application that processes user inputs to calculate complex academic grades and percentages with reliable instant results.</p>
+                    <div class="project-tags">
+                        <span>Algorithms</span>
+                        <span>Data Processing</span>
+                        <span>Utility</span>
+                    </div>
+                    <a href="https://github.com/rebekkha/GradeCalculator" target="_blank" class="project-link">
+                        View Repository
+                        <i class="devicon-github-original"></i>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-item project-reverse reveal">
+                <div class="project-visual" style="--p-color: 160, 140, 200;">
+                    <div class="project-glow"></div>
+                    <i class="devicon-css3-plain project-icon project-icon-css"></i>
+                    <span class="project-number">04</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span class="project-tag project-tag-css">UI Component</span>
+                        <span class="project-year">2024</span>
+                    </div>
+                    <h3 class="project-name">Clean Login Form</h3>
+                    <p class="project-desc">A highly polished, fully responsive authentication interface built with pure HTML & CSS, highlighting strict focus on minimalism and intuitive design patterns.</p>
+                    <div class="project-tags">
+                        <span>Authentication UI</span>
+                        <span>Responsive Form</span>
+                        <span>Minimalism</span>
+                    </div>
+                    <a href="https://github.com/rebekkha/loginform" target="_blank" class="project-link">
+                        View Repository
+                        <i class="devicon-github-original"></i>
+                    </a>
+                </div>
+            </article>
+
+        </div>
     </div>
 </section>
 
-<div class="holographic-ring">
-    <a href="https://www.linkedin.com/in/rebekkha-thavamani-b90045317" target="_blank" class="ring-icon icon-1 icon-linkedin">
-        <i class="devicon-linkedin-plain"></i>
-    </a>
-    
-    <a href="https://github.com/rebekkha" target="_blank" class="ring-icon icon-2 icon-github">
-        <i class="devicon-github-original"></i>
-    </a>
-    
-    <a href="https://www.mongodb.com/" target="_blank" class="ring-icon icon-3 icon-mongodb">
-        <i class="devicon-mongodb-plain"></i>
-    </a>
-    
-    <a href="https://www.salesforce.com/" target="_blank" class="ring-icon icon-4 icon-salesforce">
-        <i class="devicon-salesforce-plain"></i>
-    </a>
-    
-    <a href="https://www.microsoft.com/" target="_blank" class="ring-icon icon-5 icon-microsoft">
-        <i class="devicon-windows8-original"></i>
-    </a>
-</div>
-
-<div class="scroll-progress-container">
-    <div class="scroll-progress-bar" id="scrollBar"></div>
-</div>
-
-<div class="advanced-cursor"></div>
-
-<div id="loader-wrapper">
-    <div class="loader-content">
-        <div class="glitch-text" data-text="INITIALIZING...">꧁🌹☬ ROSE WAITING… ☬🌹꧂</div>
-        <div class="loading-bar-container">
-            <div class="loading-bar"></div>
-        </div>
-    </div>
-</div>
-
-<section class="container my-5 py-5 reveal" id="resume">
-    <h2 class="text-center mb-5 section-title" style="font-family: 'Audiowide', cursive; text-shadow: 0 0 15px var(--cyan);">Database & Credentials</h2>
-
-    <div class="row g-5 align-items-center">
-        
-        <div class="col-lg-5 d-flex flex-column align-items-center position-relative">
-            <h3 class="text-pink mb-4 text-nowrap" style="font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">Data Core Active</h3>
-            
-            <div class="cyber-core-wrapper">
-                
-                <div class="motherboard">
-                    <div class="cpu-base"></div>
-                    <div class="data-track track-top"><div class="packet"></div></div>
-                    <div class="data-track track-bottom"><div class="packet"></div></div>
-                    <div class="data-track track-left"><div class="packet"></div></div>
-                    <div class="data-track track-right"><div class="packet"></div></div>
-                    <div class="server-node node-1"></div>
-                    <div class="server-node node-2"></div>
-                    <div class="server-node node-3"></div>
-                    <div class="server-node node-4"></div>
-                </div>
-
-                <div class="cube-scene mounted-cube">
-                    <div class="cube-model" id="certCube">
-                        <div class="cube-face cube-front">
-                            <span class="fs-2 fw-bold text-white">1000+</span><br>LinkedIn Courses
-                        </div>
-                        <div class="cube-face cube-back">
-                            <span class="fs-2 fw-bold text-white">150+</span><br>MongoDB Programs
-                        </div>
-                        <div class="cube-face cube-right">
-                            <span class="fs-2 fw-bold text-white">11+</span><br>Microsoft Certs
-                        </div>
-                        <div class="cube-face cube-left">
-                            <span class="fs-3 fw-bold text-white">Infosys</span><br>Certified
-                        </div>
-                        <div class="cube-face cube-top">
-                            <span class="fs-2 fw-bold text-white">158+</span><br>UiPath Academy
-                        </div>
-                        <div class="cube-face cube-bottom">
-                            <span class="fs-2 fw-bold text-white">69+</span><br>Trails
-                            <div class="mt-1 text-secondary" style="font-size: 11px; letter-spacing: 0;">123,425 Points</div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            
-            <div class="flip-hint text-cyan mt-4 text-center" style="animation: pulse 2s infinite;">Hover to manually inspect data core</div>
+<section id="journey" class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">03 — Timeline</span>
+            <h2 class="section-title">My <em>Journey</em></h2>
         </div>
 
-           <div class="col-lg-7 ps-lg-5">
-    
-    <div class="cyber-panel mb-5">
-        <div class="panel-header d-flex align-items-center mb-4">
-            <h3 class="text-cyan m-0" style="font-family: 'Orbitron', sans-serif;">Academic Telemetry</h3>
-            <div class="header-line flex-grow-1 ms-3"></div>
-        </div>
+        <div class="timeline">
+            <div class="tl-spine"></div>
 
-        <div class="degree-info position-relative p-3 mb-4">
-            <div class="target-bracket top-left"></div>
-            <div class="target-bracket bottom-right"></div>
-            <h4 class="fw-bold text-white mb-1">B.Sc. Computer Technology</h4>
-            <p class="text-pink mb-2" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: 2px;">[ 2024 - 2027 ]</p>
-            <p class="text-secondary small mb-0">Bharathidasan College of Arts and Science, Ellispettai</p>
-        </div>
-
-        <div class="d-flex justify-content-around mt-5 text-center">
-            <div class="capsule-wrapper">
-                <div class="glass-capsule">
-                    <div class="neon-liquid bg-cyan" style="height: 80%; box-shadow: 0 0 20px #00f3ff;"></div>
-                </div>
-                <div class="mt-3">
-                    <div class="text-secondary small" style="letter-spacing: 2px;">SEM 1</div>
-                    <div class="fs-4 fw-bold text-cyan">80%</div>
+            <div class="tl-item tl-left reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <span class="tl-date">2024 – Present</span>
+                    <h3 class="tl-title">B.Sc. Computer Technology</h3>
+                    <p class="tl-desc">Began formal education at Bharathidasan College of Arts & Science, focusing on core programming languages, data structures, and computer fundamentals.</p>
+                    <span class="tl-chip">🎓 Ongoing</span>
                 </div>
             </div>
-            
-            <div class="capsule-wrapper">
-                <div class="glass-capsule">
-                    <div class="neon-liquid bg-pink" style="height: 90%; box-shadow: 0 0 20px #ff00ff;"></div>
-                </div>
-                <div class="mt-3">
-                    <div class="text-secondary small" style="letter-spacing: 2px;">SEM 2</div>
-                    <div class="fs-4 fw-bold text-pink">90%</div>
+
+            <div class="tl-item tl-right reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <span class="tl-date">Skill Expansion</span>
+                    <h3 class="tl-title">Certifications & Rapid Learning</h3>
+                    <p class="tl-desc">Completed 1000+ LinkedIn courses and earned multiple Microsoft certifications to broaden my technical horizon well beyond the classroom curriculum.</p>
+                    <span class="tl-chip">📜 1000+ Courses</span>
                 </div>
             </div>
-            
-            <div class="capsule-wrapper">
-                <div class="glass-capsule">
-                    <div class="neon-liquid bg-cyan" style="height: 77%; box-shadow: 0 0 20px #00f3ff;"></div>
-                </div>
-                <div class="mt-3">
-                    <div class="text-secondary small" style="letter-spacing: 2px;">SEM 3</div>
-                    <div class="fs-4 fw-bold text-cyan">77%</div>
+
+            <div class="tl-item tl-left reveal">
+                <div class="tl-dot tl-dot-future"></div>
+                <div class="tl-card tl-card-future">
+                    <span class="tl-date">The Future</span>
+                    <h3 class="tl-title">Seeking Opportunities</h3>
+                    <p class="tl-desc">Actively preparing for industry internships and roles that challenge my problem-solving skills in C++ and frontend development.</p>
+                    <span class="tl-chip">🚀 Open to Work</span>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="cyber-panel">
-        <div class="panel-header d-flex align-items-center mb-4">
-            <h3 class="text-white m-0" style="font-family: 'Orbitron', sans-serif;">Cognitive Protocols</h3>
-            <div class="header-line bg-pink flex-grow-1 ms-3"></div>
-        </div>
-        
-        <div class="shard-grid d-flex flex-wrap gap-3 mt-4">
-            <div class="data-shard"><span>Communication</span></div>
-            <div class="data-shard"><span>Teamwork</span></div>
-            <div class="data-shard"><span>Leadership</span></div>
-            <div class="data-shard"><span>Time Management</span></div>
-        </div>
-    </div>
-
-</div>      
     </div>
 </section>
 
-<div id="canvas-container"></div>
-
-<div id="ui-layer">
-    <section class="container mb-5" id="projects">
-        <h2 class="text-center mb-5 section-title">Featured Analytics</h2>
-        <div class="row g-4 justify-content-center">
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="glass-card">
-                    <h4 class="font-orbitron" style="color: var(--green);">Tic Tac Toe</h4>
-                    <p class="text-secondary mt-3">A logic-based classic game built with precision conditions and clean architecture.</p>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <span class="tech-badge">C++</span>
-                        <button class="btn-init font-orbitron small" onclick="openModal('Tic Tac Toe', 'C++', 'A deep dive into the logic matrix of this classic game. Implemented utilizing strict conditional boundaries.', 'https://picsum.photos/seed/tictactoe/800/400')">INITIALIZE ➔</button>
-                    </div>
+<section id="contact" class="section section-contact">
+    <div class="container">
+        <div class="contact-inner reveal">
+            <div class="contact-left">
+                <span class="section-label">04 — Contact</span>
+                <h2 class="contact-title">Let's <em>Connect</em></h2>
+                <p class="contact-desc">Currently looking for new opportunities and exciting projects. My inbox is always open.</p>
+                <div class="available-badge">
+                    <span class="pulse-dot"></span>
+                    Available for work
                 </div>
             </div>
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="glass-card">
-                    <h4 class="font-orbitron" style="color: var(--rose);">GlowNest</h4>
-                    <p class="text-secondary mt-3">A modern, high-fidelity showcase project designed for premium facial care products.</p>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <span class="tech-badge">HTML / CSS</span>
-                        <button class="btn-init font-orbitron small" onclick="openModal('GlowNest', 'HTML / CSS', 'Front-end architecture focusing on responsive design, modern aesthetics, and seamless user experience.', 'https://picsum.photos/seed/glownest/800/400')">INITIALIZE ➔</button>
-                    </div>
+            <div class="contact-right">
+                <a href="mailto:rebekkhathavamani@gmail.com" class="contact-email-block">
+                    <span class="email-label">Say Hello</span>
+                    <span class="email-addr">rebekkhathavamani@gmail.com</span>
+                    <span class="email-arrow">↗</span>
+                </a>
+                <div class="social-row">
+                    <a href="https://www.linkedin.com/in/rebekkha-thavamani-b90045317" target="_blank" class="social-btn" aria-label="LinkedIn">
+                        <i class="devicon-linkedin-plain"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/rebekkha" target="_blank" class="social-btn" aria-label="GitHub">
+                        <i class="devicon-github-original"></i>
+                        <span>GitHub</span>
+                    </a>
                 </div>
             </div>
-            
-            <div class="col-lg-4 col-md-6">
-                <div class="glass-card">
-                    <h4 class="font-orbitron" style="color: var(--green);">DocuNest</h4>
-                    <p class="text-secondary mt-3">A smart, streamlined document management system for ultimate data organization.</p>
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <span class="tech-badge">JS / Boot</span>
-                        <button class="btn-init font-orbitron small" onclick="openModal('DocuNest', 'JS / Bootstrap', 'Dynamic DOM manipulation and state management combined with a robust component library.', 'https://picsum.photos/seed/docunest/800/400')">INITIALIZE ➔</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-<section class="container text-center py-4" id="contact">
-        
-        <div class="mx-auto d-flex align-items-center justify-content-between p-1" 
-             style="max-width: 420px; background: rgba(5, 2, 5, 0.7); border: 1px solid rgba(255, 0, 127, 0.4); border-radius: 50px; box-shadow: 0 0 20px rgba(255, 0, 127, 0.1); backdrop-filter: blur(12px);">
-            
-            <div class="d-flex align-items-center ps-3">
-                <div style="width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); animation: pulse 2s infinite alternate;"></div>
-                <span class="ms-2 font-orbitron text-secondary d-none d-sm-block" style="font-size: 0.6rem; letter-spacing: 1px;">UPLINK_READY</span>
-            </div>
-
-            <a href="mailto:rebekkhathavamani@gmail.com" class="font-orbitron fw-bold text-white text-decoration-none px-2 mx-auto" 
-               style="font-size: 0.8rem; letter-spacing: 1px; transition: all 0.3s;"
-               onmouseover="this.style.color='var(--rose)'; this.style.textShadow='0 0 10px var(--rose)';" 
-               onmouseout="this.style.color='white'; this.style.textShadow='none';">
-                REBEKKHATHAVAMANI@GMAIL.COM
-            </a>
-
-            <a href="mailto:rebekkhathavamani@gmail.com" class="d-flex align-items-center justify-content-center rounded-circle" 
-               style="width: 38px; height: 38px; background: rgba(255, 0, 127, 0.15); border: 1px solid var(--rose); color: var(--rose); transition: all 0.3s; text-decoration: none;"
-               onmouseover="this.style.background='var(--rose)'; this.style.color='black'; this.style.boxShadow='0 0 15px var(--rose)';"
-               onmouseout="this.style.background='rgba(255, 0, 127, 0.15)'; this.style.color='var(--rose)'; this.style.boxShadow='none';">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-            </a>
-            
-        </div>
-        
-    </section>
-
-    <footer class="text-center py-4 mt-5 system-footer">
-        <p class="mb-1 font-orbitron" style="color: var(--cyan); letter-spacing: 2px;">© 2026 REBEKKHA THAVAMANI</p>
-        <p class="mb-0 text-secondary small">Engineered in the Void | SYSTEM SECURE</p>
-    </footer>
-</div>
-
-<div class="cyber-modal-overlay" id="modalOverlay">
-    <div class="cyber-modal">
-        <button class="close-modal" onclick="closeModal()">[X]</button>
-        <h3 id="modalTitle" class="font-orbitron" style="color: var(--rose); margin-bottom: 20px;">[PROJECT_NAME]</h3>
-        <span id="modalTag" class="tech-badge mb-3 d-inline-block">TECH</span>
-        <div class="modal-image-container">
-            <img id="modalImage" src="" alt="Project Visual">
-        </div>
-        <p id="modalDesc" class="text-secondary mt-2" style="line-height: 1.8;">Project data rendering...</p>
-        <div class="mt-4 pt-3" style="border-top: 1px solid rgba(255,0,127,0.3);">
-            <a href="#" class="btn-uplink font-orbitron d-inline-block text-center w-100">ACCESS REPOSITORY</a>
         </div>
     </div>
-</div>
+</section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<footer>
+    <div class="footer-inner">
+        <span class="footer-brand">Rebekkha.</span>
+        <span class="footer-copy">© 2024 · Crafted with intent</span>
+        <button class="back-top" onclick="scrollToSection('home')">↑ Top</button>
+    </div>
+</footer>
+
 <script src="script.js"></script>
-
 </body>
-
 </html>
