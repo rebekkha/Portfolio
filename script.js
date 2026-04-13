@@ -1,8 +1,3 @@
-/* ============================================================
-   REBEKKHA PORTFOLIO — script.js
-   ============================================================ */
-
-/* ── LOADER ── */
 window.addEventListener('load', () => {
     setTimeout(() => {
         const loader = document.getElementById('loader');
@@ -12,23 +7,16 @@ window.addEventListener('load', () => {
     }, 2000);
 });
 
-/* ── SMOOTH SCROLL ── */
 function scrollToSection(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 }
 
-/* ── NAVBAR SCROLL SHADOW ── */
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
     if (!navbar) return;
-    if (window.scrollY > 40) {
-        navbar.style.boxShadow = '0 4px 40px rgba(0,0,0,0.3)';
-    } else {
-        navbar.style.boxShadow = 'none';
-    }
+    navbar.style.boxShadow = window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.3)' : 'none';
 }, { passive: true });
 
-/* ── HAMBURGER MENU ── */
 const hamburger  = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
 
@@ -36,22 +24,18 @@ hamburger?.addEventListener('click', () => {
     mobileMenu?.classList.toggle('open');
 });
 
-mobileMenu?.querySelectorAll('.mob-link').forEach(link => {
+mobileMenu?.querySelectorAll('.mob-link, .mob-cta').forEach(link => {
     link.addEventListener('click', () => mobileMenu.classList.remove('open'));
 });
 
-/* ── ACTIVE NAV LINK (scroll spy) ── */
-const sections  = document.querySelectorAll('section[id]');
-const navLinks  = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
 
 const sectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             navLinks.forEach(link => {
-                link.classList.toggle(
-                    'active',
-                    link.getAttribute('href') === '#' + entry.target.id
-                );
+                link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
             });
         }
     });
@@ -59,29 +43,23 @@ const sectionObserver = new IntersectionObserver(entries => {
 
 sections.forEach(s => sectionObserver.observe(s));
 
-/* ── REVEAL ON SCROLL ── */
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
     });
 }, { threshold: 0.12 });
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-/* ── ANIMATE ARC PROGRESS CIRCLES ── */
-const CIRCUMFERENCE = 2 * Math.PI * 38; // 238.76
+const CIRCUMFERENCE = 238.76;
 
 function animateArcs(container) {
     container.querySelectorAll('.arc-fill').forEach(circle => {
         const pct = parseFloat(circle.getAttribute('data-pct')) || 0;
-        const offset = CIRCUMFERENCE * (1 - pct / 100);
-        circle.style.strokeDashoffset = offset;
+        circle.style.strokeDashoffset = CIRCUMFERENCE * (1 - pct / 100);
     });
 }
 
-/* ── ANIMATE SKILL BARS ── */
 function animateSkillBars(container) {
     container.querySelectorAll('.skill-fill').forEach(bar => {
         const w = bar.getAttribute('data-width');
@@ -102,31 +80,23 @@ const aboutObserver = new IntersectionObserver(entries => {
 const aboutSection = document.getElementById('about');
 if (aboutSection) aboutObserver.observe(aboutSection);
 
-/* ── TYPING EFFECT ── */
 const textArray = ["Software Student", "UI/UX Enthusiast", "Front-end Developer"];
 let textIndex = 0, charIndex = 0, isDeleting = false;
 
 function typeEffect() {
     const typingEl = document.getElementById("typing");
     if (!typingEl) return;
-
     const current = textArray[textIndex];
     charIndex = isDeleting ? charIndex - 1 : charIndex + 1;
     typingEl.innerHTML = current.substring(0, charIndex) + '<span class="cursor">&nbsp;</span>';
-
     let speed = isDeleting ? 40 : 90;
-    if (!isDeleting && charIndex === current.length) {
-        speed = 2000; isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        textIndex = (textIndex + 1) % textArray.length;
-        speed = 500;
-    }
+    if (!isDeleting && charIndex === current.length) { speed = 2000; isDeleting = true; }
+    else if (isDeleting && charIndex === 0) { isDeleting = false; textIndex = (textIndex + 1) % textArray.length; speed = 500; }
     setTimeout(typeEffect, speed);
 }
+
 document.addEventListener("DOMContentLoaded", () => setTimeout(typeEffect, 2200));
 
-/* ── THEME TOGGLE ── */
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon   = document.getElementById('themeIcon');
 const html        = document.documentElement;
@@ -146,7 +116,6 @@ themeToggle?.addEventListener('click', () => {
 
 setTheme(localStorage.getItem('theme') || 'dark');
 
-/* ── STAGGER REVEAL DELAYS ── */
 document.querySelectorAll('.hero-content .reveal').forEach((el, i) => {
     el.style.transitionDelay = (i * 0.12) + 's';
 });
