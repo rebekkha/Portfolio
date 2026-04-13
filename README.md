@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="image/rose.png" width="80%" alt="Portfolio Preview"/>
+  <img src="images/rose.png" width="80%" alt="Portfolio Preview"/>
 </p>
 
 ---
